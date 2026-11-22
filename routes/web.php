@@ -10,6 +10,7 @@ use App\Livewire\SearchPage;
 use App\Livewire\Frontend\UserDashboard;
 use App\Livewire\Frontend\UserProfile;
 use App\Livewire\Frontend\OrderDetail;
+use App\Models\Page;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,3 +52,11 @@ require __DIR__.'/auth.php';
 Route::get('/orders/{order}', OrderDetail::class)
     ->middleware('auth')
     ->name('orders.show');
+
+Route::get('/{slug}', function (string $slug) {
+    $page = Page::where('slug', $slug)
+        ->where('is_published', true)
+        ->firstOrFail();
+
+    return view('pages', compact('page'));
+})->name('pages');

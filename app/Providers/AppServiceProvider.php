@@ -11,6 +11,7 @@ use Lunar\Base\ShippingModifiers;
 use Lunar\Shipping\ShippingPlugin;
 use Livewire\Volt\Volt;
 use Lunar\Models\Customer;
+use App\Filament\Resources\PageResource;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,8 +22,11 @@ class AppServiceProvider extends ServiceProvider
     {
         LunarPanel::panel(
             fn ($panel) => $panel->plugins([
-                new ShippingPlugin,
+                new ShippingPlugin
             ])
+            ->resources([
+                PageResource::class,
+            ])            
         )
             ->register();
     }
