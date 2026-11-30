@@ -22,7 +22,7 @@ class ShippingSeeder extends Seeder
         $currency = Currency::getDefault();
 
         $standardShipping = ShippingMethod::create([
-            'name' => 'Standard Shipping',
+            'name' => 'Consegna Standard',
             'code' => 'STNDRD',
             'enabled' => true,
             'driver' => 'ship-by',
@@ -66,9 +66,9 @@ class ShippingSeeder extends Seeder
         // US Shipping
 
         $usShipping = ShippingMethod::create([
-            'name' => 'US Shipping',
+            'name' => 'Consegna in USA',
             'code' => 'USA',
-            'enabled' => true,
+            'enabled' => false,
             'driver' => 'ship-by',
             'data' => [
                 'charge_by' => 'cart_total',
@@ -101,7 +101,7 @@ class ShippingSeeder extends Seeder
         // European shipping
 
         $euroShipping = ShippingMethod::create([
-            'name' => 'Europe Delivery',
+            'name' => 'Consegna in Europe',
             'code' => 'EURO',
             'enabled' => true,
             'driver' => 'ship-by',

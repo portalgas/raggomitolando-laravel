@@ -1,7 +1,7 @@
 <form wire:submit="save"
       class="border rounded shadow-lg">
     <div class="flex justify-between p-4 font-medium">
-        <span class="text-xl">Shipping Option</span>
+        <span class="text-xl">Opzioni spedizione</span>
     </div>
     @if ($this->shippingAddress)
         <div class="p-4 border-t">
@@ -28,7 +28,7 @@
             <button type="submit"
                     wire:key="submit_btn"
                     class="px-5 py-3 font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-500">
-                Continue
+                Continua
             </button>
         </div>
     </div>

@@ -28,7 +28,9 @@ class AddToCart extends Component
 
     public function addToCart(): void
     {
-        $this->validate();
+        $this->validate([
+            'quantity' => ['required', 'integer', 'min:1'],
+        ]);
 
         if ($this->purchasable->stock < $this->quantity) {
             $this->addError('quantity', 'The quantity exceeds the available stock.');
@@ -37,7 +39,15 @@ class AddToCart extends Component
         }
 
         CartSession::manager()->add($this->purchasable, $this->quantity);
-        $this->dispatch('add-to-cart');
+
+        // Aggiorna eventuali altri componenti (es. badge carrello)
+        $this->dispatch('add-to-cart'); 
+
+        // Lancia l'evento per il toast
+        $this->dispatch('notify', [
+            'message' => 'Prodotto aggiunto al carrello!',
+            'type' => 'success',
+        ]);        
     }
 
     public function render(): View

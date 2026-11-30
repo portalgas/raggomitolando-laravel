@@ -7,6 +7,10 @@
             {{ $page->translate('title') }}
         </h1>
 
+        <div class="page-body">
+            {!! $page->body !!}
+        </div>
+
         <div class="prose max-w-none">
             {!! $page->translate('content') !!}
         </div>

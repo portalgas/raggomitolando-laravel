@@ -289,14 +289,12 @@ class CheckoutPage extends Component
             'payment_intent_client_secret' => $this->payment_intent_client_secret,
             'payment_intent' => $this->payment_intent,
         ])->authorize();
-
+       
         if ($payment->success) {
-            redirect()->route('checkout-success.view');
-
-            return;
+            return redirect()->route('checkout-success.view');
         }
 
-        return redirect()->route('checkout-success.view');
+        return null;
     }
 
     /**

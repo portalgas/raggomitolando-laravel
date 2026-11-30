@@ -13,12 +13,16 @@ class Page extends Model
         'meta_title',
         'meta_description',
         'is_published',
+        'body',
+        'gjs_css',
+        'gjs_data',        
     ];
 
     protected $casts = [
         'title' => 'array',
         'content' => 'array',
         'is_published' => 'boolean',
+        'gjs_data' => 'array',
     ];
 
     /**

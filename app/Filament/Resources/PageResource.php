@@ -3,12 +3,14 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\PageResource\Pages;
+use App\Filament\Forms\Components\GrapesJsBodyField;
 use App\Models\Page;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Form;
 use Filament\Forms\Set;
 use Filament\Resources\Resource;
@@ -77,6 +79,16 @@ class PageResource extends Resource
                         ->default(true),
                 ]),
 
+            Section::make('Contenuto visuale (Body)')->schema([
+                    GrapesJsBodyField::make('body')
+                        ->label('Corpo pagina')
+                        ->columnSpanFull(),
+    
+                    Hidden::make('gjs_css'),
+                    Hidden::make('gjs_data'),
+                ]),
+
+
             Section::make('SEO')
                 ->collapsed()
                 ->schema([
@@ -89,6 +101,7 @@ class PageResource extends Resource
                         ->rows(3)
                         ->maxLength(160),
                 ]),
+                
         ]);
     }
 

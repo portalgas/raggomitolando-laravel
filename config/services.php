@@ -36,4 +36,10 @@ return [
         'key' => env('STRIPE_SECRET'),
     ],
 
+    'paypal' => [
+        'env' => env('PAYPAL_ENV', 'sandbox'),
+        'client_id' => env('PAYPAL_CLIENT_ID'),
+        'secret' => env('PAYPAL_SECRET'),
+    ],    
+
 ];

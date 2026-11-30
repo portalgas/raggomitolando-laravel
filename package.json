@@ -18,6 +18,8 @@
         "vite": "^4.0.0"
     },
     "dependencies": {
-        "flowbite": "^4.0.2"
+        "flowbite": "^4.0.2",
+        "grapesjs": "^0.23.9",
+        "grapesjs-preset-webpage": "^1.0.3"
     }
 }

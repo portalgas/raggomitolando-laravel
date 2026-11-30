@@ -1,0 +1,23 @@
+/* resources/css/grapesjs-theme.css */
+
+/* Sfondo principale dei pannelli (es. Slate/Gray scuro stile Filament) */
+.gjs-one-bg {
+    background-color: #ffffff; /* oppure #ffffff per tema chiaro */
+}
+
+/* Colore testi e icone */
+.gjs-two-color {
+    color: #2598d2; /* oppure #374151 per tema chiaro */
+}
+
+/* Sfondo secondario (blocchi, campi input, sezioni) */
+.gjs-three-bg {
+    background-color: #f3f4f6; /* oppure #f3f4f6 per tema chiaro */
+    color: #f4f4f5;
+}
+
+/* Colore d'accento (pulsante attivo, bordo selezione - sostituisce il rosa) */
+.gjs-four-color,
+.gjs-four-color-h:hover {
+    color: #f59e0b; /* Ambra standard di Filament, oppure #3b82f6 per blu */
+}

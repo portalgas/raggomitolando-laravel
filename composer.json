@@ -22,8 +22,9 @@
         "livewire/livewire": "^3.6.4",
         "livewire/volt": "^1.7.0",
         "lunarphp/lunar": "^1.0@beta",
+        "lunarphp/paypal": "^1.4",
         "lunarphp/stripe": "^1.0@beta",
-        "lunarphp/table-rate-shipping": "^1.0@beta",
+        "lunarphp/table-rate-shipping": "^1.4",
         "maatwebsite/excel": "^3.1",
         "meilisearch/meilisearch-php": "^1.6",
         "predis/predis": "^2.2"

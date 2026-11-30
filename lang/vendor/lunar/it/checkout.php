@@ -10,9 +10,11 @@ return [
     'total' => 'Totale',
     'sub_total' => 'Subtotale',
     'tax' => 'IVA',
+    'name' => 'Nominativo',
     'first_name' => 'Nome',
     'last_name'  => 'Cognome',
     'company_name'    => 'Nome azienda',
+    'address'  => 'Indirizzo',
     'address_line_one'  => 'Indirizzo principale',
     'address_line_two'  => 'Indirizzo secondario',
     'address_line_three'  => 'Indirizzo alternativo',
@@ -23,5 +25,7 @@ return [
     'state' => "Provincia",
     'country' => "Stato",
     'select_country' => "Seleziona uno stato",
-    'save_address' => "Salva indirizzo"
+    'save_address' => "Salva indirizzo",
+    'shipping' => "Spedizione",
+    'billing' => "Fatturazione",
 ];

@@ -9,6 +9,7 @@
         name="viewport"
         content="width=device-width, initial-scale=1"
     >
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Raggomitolando</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -54,6 +55,29 @@
     @livewireScripts
 
     <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script> <!-- fractis -->
+
+    <div
+        x-data="{
+            show: false,
+            message: '',
+            timeout: null,
+            trigger(detail) {
+                const payload = Array.isArray(detail) ? detail[0] : detail;
+                this.message = payload?.message || 'Prodotto aggiunto al carrello';
+                this.show = true;
+                clearTimeout(this.timeout);
+                this.timeout = setTimeout(() => { this.show = false; }, 3500);
+            }
+        }"
+        x-on:notify.window="trigger($event.detail)"
+        x-show="show"
+        x-transition
+        style="display: none;"
+        class="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white shadow-lg"
+    >
+        <span x-text="message"></span>
+        <button type="button" @click="show = false" class="text-white/80 hover:text-white">&times;</button>
+    </div>
 
 </body>
 

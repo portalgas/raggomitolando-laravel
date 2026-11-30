@@ -19,10 +19,10 @@ class CheckoutSuccessPage extends Component
         $this->cart = CartSession::current();
         if (! $this->cart || ! $this->cart->completedOrder) {
             $this->redirect('/');
-
             return;
         }
-        $this->order = $this->cart->completedOrder;
+        
+        $this->order = $this->cart->completedOrder;        
 
         CartSession::forget();
     }

@@ -2,7 +2,7 @@
       class="bg-white border border-gray-100 rounded-xl">
     <div class="flex items-center justify-between h-16 px-6 border-b border-gray-100">
         <h3 class="text-lg font-medium">
-            {{ ucfirst($type) }} Details
+        Dettaglio {{ __('lunar::checkout.'.$type) }}
         </h3>
 
         @if ($type == 'shipping' && $step == $currentStep)
@@ -13,7 +13,7 @@
                        wire:model.live="shippingIsBilling" />
 
                 <span class="ml-2 text-xs font-medium">
-                    Same as billing
+                Come per la fatturazione
                 </span>
             </label>
         @endif
@@ -22,7 +22,7 @@
             <button class="px-5 py-2 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-100 hover:text-gray-700"
                     type="button"
                     wire:click.prevent="$set('currentStep', {{ $step }})">
-                Edit
+                Modifica
             </button>
         @endif
     </div>
@@ -135,7 +135,7 @@
                         <div class="space-y-4">
                             <div>
                                 <dt class="font-medium">
-                                    Name
+                                {{ __('lunar::checkout.name') }}
                                 </dt>
 
                                 <dd class="mt-0.5">
@@ -146,7 +146,7 @@
                             @if ($this->{$type}->company_name)
                                 <div>
                                     <dt class="font-medium">
-                                        Company
+                                    {{ __('lunar::checkout.company_name') }}
                                     </dt>
 
                                     <dd class="mt-0.5">
@@ -158,7 +158,7 @@
                             @if ($this->{$type}->contact_phone)
                                 <div>
                                     <dt class="font-medium">
-                                        Phone Number
+                                    {{ __('lunar::checkout.contact_phone') }}
                                     </dt>
 
                                     <dd class="mt-0.5">
@@ -169,7 +169,7 @@
 
                             <div>
                                 <dt class="font-medium">
-                                    Email
+                                {{ __('lunar::checkout.contact_email') }}
                                 </dt>
 
                                 <dd class="mt-0.5">
@@ -181,7 +181,7 @@
 
                     <div>
                         <dt class="font-medium">
-                            Address
+                        {{ __('lunar::checkout.address') }}
                         </dt>
 
                         <dd class="mt-0.5">
@@ -220,7 +220,7 @@
                         <span wire:loading
                               wire:target="saveAddress">
                             <span class="inline-flex items-center">
-                                Saving
+                                Sto salvando
 
                                 <x-icon.loading />
                             </span>

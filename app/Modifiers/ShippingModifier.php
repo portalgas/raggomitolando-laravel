@@ -15,11 +15,11 @@ class ShippingModifier
          * your own shipping options that will appear at checkout
          */
 
-        if(config('shipping-tables.enabled') == false){
+        if(config('lunar.shipping-tables.enabled') == false){
             \Lunar\Facades\ShippingManifest::addOption(
                 new \Lunar\DataTypes\ShippingOption(
-                    name: 'Basic Delivery',
-                    description: 'Basic Delivery',
+                    name: 'Consegna Basic',
+                    description: 'Consegna Basic',
                     identifier: 'BASDEL',
                     price: new \Lunar\DataTypes\Price(500, $cart->currency, 1),
                     taxClass: \Lunar\Models\TaxClass::getDefault()
