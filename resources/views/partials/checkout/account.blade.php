@@ -66,3 +66,12 @@
         </div>
     </div>
 @endguest
+@auth
+    <div class="bg-white border border-gray-100 rounded-xl">
+        <div class="flex items-center justify-between h-16 px-6 border-b border-gray-100">
+            <h3 class="text-lg font-medium">
+            Ciao {{ auth()->user()->name }},
+            </h3>
+        </div>
+    </div>
+@endauth

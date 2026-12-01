@@ -33,7 +33,7 @@ class AddToCart extends Component
         ]);
 
         if ($this->purchasable->stock < $this->quantity) {
-            $this->addError('quantity', 'The quantity exceeds the available stock.');
+            $this->addError('quantity', 'La quantità supera la disponibilità in magazzino.');
 
             return;
         }

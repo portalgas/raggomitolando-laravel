@@ -2,21 +2,31 @@
      x-data="{
          linesVisible: @entangle('linesVisible').live
      }">
-    <button class="grid w-16 h-16 transition border-l border-gray-100 lg:border-l-transparent hover:opacity-75"
-            x-on:click="linesVisible = !linesVisible">
+    <button class="relative grid w-16 h-16 transition border-l border-gray-100 lg:border-l-transparent hover:opacity-75"
+        x-on:click="linesVisible = !linesVisible">
         <span class="sr-only">{{ __('cart/default.cart') }}</span>
 
-        <span class="place-self-center">
+        @php
+            $totalItems = collect($lines ?? [])->sum('quantity');
+        @endphp
+
+        <span class="relative place-self-center">
             <svg xmlns="http://www.w3.org/2000/svg"
-                 class="w-4 h-4"
-                 fill="none"
-                 viewBox="0 0 24 24"
-                 stroke="currentColor">
+                class="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor">
                 <path stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
+
+            @if ($totalItems > 0)
+                <span class="absolute -top-2 -right-2 flex items-center justify-center min-w-4 h-4 px-1 text-[10px] font-semibold leading-none text-white bg-blue-600 rounded-full">
+                    {{ $totalItems }}
+                </span>
+            @endif
         </span>
     </button>
 

@@ -4,6 +4,8 @@ namespace App\Livewire;
 
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Http\RedirectResponse;
 use Livewire\Component;
 use Lunar\Facades\CartSession;
 use Lunar\Facades\Payments;
@@ -11,7 +13,6 @@ use Lunar\Facades\ShippingManifest;
 use Lunar\Models\Cart;
 use Lunar\Models\CartAddress;
 use Lunar\Models\Country;
-
 use Illuminate\Support\Facades\Auth;
 
 class CheckoutPage extends Component
@@ -79,6 +80,7 @@ class CheckoutPage extends Component
     protected $queryString = [
         'payment_intent',
         'payment_intent_client_secret',
+        'paypal_order_id'
     ];
 
     /**
@@ -96,29 +98,18 @@ class CheckoutPage extends Component
         );
     }
 
-    public function mount(): void
+    public function mount()
     {
         if (! $this->cart = CartSession::current()) {
             $this->redirect('/');
-
             return;
         }
-
-        if ($this->payment_intent) {
-            $payment = Payments::driver($this->paymentType)->cart($this->cart)->withData([
-                'payment_intent_client_secret' => $this->payment_intent_client_secret,
-                'payment_intent' => $this->payment_intent,
-            ])->authorize();
-
-            if ($payment->success) {
-                redirect()->route('checkout-success.view');
-
-                return;
-            }
-        }
-
-        // Do we have a shipping address?
-        
+       
+        /*
+         * per pagamento con Stripe / PayPal
+         */
+        if ($this->payment_intent) 
+            return $this->processPayment();
 
         $this->billing = $this->cart->billingAddress ?: new CartAddress;
 
@@ -150,6 +141,11 @@ class CheckoutPage extends Component
                 
                 // Ricarica il carrello per aggiornare la relazione
                 $this->cart->refresh();
+            }
+            else {
+                $this->shipping = new CartAddress;
+                $this->shipping->contact_email = Auth::user()->email;
+    
             }
         }
         else {
@@ -185,7 +181,6 @@ class CheckoutPage extends Component
                 $this->currentStep = $this->steps['shipping_address'] + 1;
             }
 
-            // Do we have a selected option?
             if ($this->shippingOption) {
                 $this->chosenShipping = $this->shippingOption->getIdentifier();
                 $this->currentStep = $this->steps['shipping_option'] + 1;
@@ -220,7 +215,7 @@ class CheckoutPage extends Component
         if (! $shippingAddress) {
             return;
         }
-
+      
         if ($option = $shippingAddress->shipping_option) {
             return ShippingManifest::getOptions($this->cart)->first(function ($opt) use ($option) {
                 return $opt->getIdentifier() == $option;
@@ -251,7 +246,6 @@ class CheckoutPage extends Component
             $this->shipping = $this->cart->shippingAddress;
 
             if ($this->shippingIsBilling) {
-                // Do we already have a billing address?
                 if ($billing = $this->cart->billingAddress) {
                     $billing->fill($validatedData['shipping']);
                     $this->cart->setBillingAddress($billing);
@@ -285,16 +279,44 @@ class CheckoutPage extends Component
 
     public function checkout()
     {
-        $payment = Payments::cart($this->cart)->withData([
-            'payment_intent_client_secret' => $this->payment_intent_client_secret,
-            'payment_intent' => $this->payment_intent,
-        ])->authorize();
-       
-        if ($payment->success) {
-            return redirect()->route('checkout-success.view');
+        return $this->processPayment();
+    }
+
+    protected function processPayment()
+    {
+        $driver = Payments::driver($this->paymentType)->cart($this->cart);
+
+        if ($this->paymentType === 'paypal' && $this->paypal_order_id) {
+            $driver = $driver->withData([
+                'paypal_order_id' => $this->paypal_order_id,
+            ]);
+        } elseif ($this->paymentType !== 'cash-in-hand') {
+            $driver = $driver->withData([
+                'payment_intent_client_secret' => $this->payment_intent_client_secret,
+                'payment_intent' => $this->payment_intent,
+            ]);
         }
 
-        return null;
+        $payment = $driver->authorize();
+
+        if (!$payment->success) {
+            logger()->warning('Checkout payment failed', [
+                'driver' => $this->paymentType,
+                'message' => $payment->message ?? 'Errore sconosciuto',
+                'cart_id' => $this->cart->id,
+            ]);
+
+            $this->addError('payment', $payment->message ?? __('Pagamento non riuscito. Riprova.'));
+            return null;
+        }
+
+        $this->cart->update([
+            'order_id' => $payment->orderId
+        ]);
+                
+        return redirect()->route('checkout-success.view', [
+            'order' => $payment->orderId
+        ]); 
     }
 
     /**
