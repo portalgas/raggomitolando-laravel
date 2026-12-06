@@ -12,11 +12,11 @@
         <div id="multi-dropdown-eventi" class="z-[100] hidden bg-white border border-default-medium rounded-base shadow-lg w-44">
             <ul class="p-2 text-sm text-body font-medium" aria-labelledby="topMenuEventi">
             <li><a href="https://www.raggomitolando.com/lezioni-individuali/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Lezioni individuali</a></li>
-            <li><a href="https://www.raggomitolando.com/settembre-2026-corsi-di-maglia-uncinetto-workshop-e-molto-altro/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Settembre 2026</a></li>
-            <li><a href="https://www.raggomitolando.com/giugno-2026-corsi-di-maglia-uncinetto-workshop-e-molto-altro/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Giugno 2026</a></li>
-            <li><a href="https://www.raggomitolando.com/maggio-2026-corsi-di-maglia-uncinetto-workshop-e-molto-altro/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Maggio 2026</a></li>
-            <li><a href="https://www.raggomitolando.com/aprile-2026-corsi-di-maglia-uncinetto-workshop-e-molto-altro/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Aprile 2026</a></li>
-            <li><a href="https://www.raggomitolando.com/eventi-marzo-2025-2/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Marzo 2026</a></li>
+            <li><a href="/settembre-2026-corsi-di-maglia-uncinetto-workshop-e-molto-altro" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Settembre 2026</a></li>
+            <li><a href="/giugno-2026-corsi-di-maglia-uncinetto-workshop-e-molto-altro" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Giugno 2026</a></li>
+            <li><a href="/maggio-2026-corsi-di-maglia-uncinetto-workshop-e-molto-altro" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Maggio 2026</a></li>
+            <li><a href="/aprile-2026-corsi-di-maglia-uncinetto-workshop-e-molto-altro" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Aprile 2026</a></li>
+            <li><a href="/eventi-marzo-2025-2/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Marzo 2026</a></li>
             <li><a href="https://www.raggomitolando.com/febbraio-2026-corsi-di-magliauncinetto-e-molto-altro/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Febbraio 2026</a></li>
             <li><a href="https://www.raggomitolando.com/gennaio-2026-corsi-di-magliauncinetto-e-molto-altro/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Gennaio 2026</a></li>
             <li>

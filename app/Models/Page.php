@@ -15,7 +15,9 @@ class Page extends Model
         'is_published',
         'body',
         'gjs_css',
-        'gjs_data',        
+        'gjs_data',    
+        'json_source',
+        'type'    
     ];
 
     protected $casts = [
@@ -23,6 +25,7 @@ class Page extends Model
         'content' => 'array',
         'is_published' => 'boolean',
         'gjs_data' => 'array',
+        'json_source' => 'json',
     ];
 
     /**

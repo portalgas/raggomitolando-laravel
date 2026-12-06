@@ -61,5 +61,5 @@ Route::get('/{slug}', function (string $slug) {
         ->where('is_published', true)
         ->firstOrFail();
 
-    return view('pages', compact('page'));
+    return view('pages.'.$page->type, compact('page'));
 })->name('pages');

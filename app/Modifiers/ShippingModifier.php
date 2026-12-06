@@ -27,6 +27,23 @@ class ShippingModifier
             );
         }
 
+        $taxClass = TaxClass::first();
+
+        // Esempio: spedizione standard a 5,90 € (590 centesimi), gratis sopra i 50 € (5000 centesimi)
+        $isFree = $cart->subTotal?->value >= 5000;
+        $amount = $isFree ? 0 : 590;
+
+        ShippingManifest::addOption(
+            new ShippingOption(
+                name: 'Corriere Espresso 24/48h',
+                description: $isFree ? 'Spedizione gratuita inclusa' : 'Consegna rapida con corriere',
+                identifier: 'EXPRESS_24_48',
+                price: new Price($amount, $cart->currency, 1),
+                taxClass: $taxClass,
+                collect: false
+            )
+        );
+                
         return $next($cart);
     }
 }

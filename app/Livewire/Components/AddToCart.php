@@ -50,6 +50,24 @@ class AddToCart extends Component
         ]);        
     }
 
+    public function incrementQuantity(): void
+    {
+        $this->quantity++;
+    }
+    
+    public function decrementQuantity(): void
+    {
+        if ($this->quantity > 1) {
+            $this->quantity--;
+        }
+    }
+    
+    public function updatedQuantity(mixed $value): void
+    {
+        $intVal = (int) $value;
+        $this->quantity = $intVal < 1 ? 1 : $intVal;
+    }    
+
     public function render(): View
     {
         return view('livewire.components.add-to-cart');

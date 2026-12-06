@@ -9,18 +9,6 @@
                              alt="{{ $this->product->translateAttribute('name') }}" />
                     </div>
                 @endif
-
-                <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                    @foreach ($this->images as $image)
-                        <div class="aspect-w-1 aspect-h-1"
-                             wire:key="image_{{ $image->id }}">
-                            <img loading="lazy"
-                                 class="object-cover rounded-xl"
-                                 src="{{ $image->getUrl('small') }}"
-                                 alt="{{ $this->product->translateAttribute('name') }}" />
-                        </div>
-                    @endforeach
-                </div>
             </div>
 
             <div>
@@ -86,8 +74,19 @@
         </div>
 
         <article class="mt-4 text-gray-700">
-                    {!! $this->product->translateAttribute('description') !!}
+            {!! $this->product->translateAttribute('description') !!}
         </article>
+
+        <div class="mt-8">
+            <h2 class="mb-4 text-lg font-semibold text-gray-900">
+                Varianti disponibili
+            </h2>
+
+            <livewire:product-variants-table
+                :product-id="$this->product->id"
+                wire:key="product-variants-{{ $this->product->id }}"
+            />
+        </div>
 
     </div>
 </section>

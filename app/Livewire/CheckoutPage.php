@@ -104,7 +104,7 @@ class CheckoutPage extends Component
             $this->redirect('/');
             return;
         }
-       
+  
         /*
          * per pagamento con Stripe / PayPal
          */
@@ -112,7 +112,7 @@ class CheckoutPage extends Component
             return $this->processPayment();
 
         $this->billing = $this->cart->billingAddress ?: new CartAddress;
-
+     
         // Se l'utente è autenticato e il carrello NON ha ancora un indirizzo di spedizione
         if (Auth::check() && !$this->cart->shippingAddress) {
                 
@@ -120,7 +120,7 @@ class CheckoutPage extends Component
             $customer = Auth::user()->customers()->first();
             $defaultAddress = $customer?->addresses()->where('shipping_default', true)->first() 
                         ?? $customer?->addresses()->first();
-
+                       
             if ($defaultAddress) {
                 // Crea/associa l'indirizzo di spedizione al carrello usando i dati dell'utente
                 $this->cart->shippingAddress()->create([
@@ -128,9 +128,10 @@ class CheckoutPage extends Component
                     'title' => $defaultAddress->title,
                     'first_name' => $defaultAddress->first_name,
                     'last_name' => $defaultAddress->last_name,
-                    'line_1' => $defaultAddress->line_1,
-                    'line_2' => $defaultAddress->line_2,
-                    'line_3' => $defaultAddress->line_3,
+                    'company_name' => $defaultAddress->company_name,
+                    'line_one' => $defaultAddress->line_one,
+                    'line_two' => $defaultAddress->line_two,
+                    'line_three' => $defaultAddress->line_three,
                     'city' => $defaultAddress->city,
                     'state' => $defaultAddress->state,
                     'postcode' => $defaultAddress->postcode,
@@ -235,7 +236,7 @@ class CheckoutPage extends Component
         );
 
         $address = $this->{$type};
-
+       
         if ($type == 'billing') {
             $this->cart->setBillingAddress($address);
             $this->billing = $this->cart->billingAddress;
@@ -279,7 +280,11 @@ class CheckoutPage extends Component
 
     public function checkout()
     {
-        return $this->processPayment();
+        $this->processPayment();
+
+        $this->saveAddressesToCustomer();
+
+        return true;
     }
 
     protected function processPayment()
@@ -318,6 +323,76 @@ class CheckoutPage extends Component
             'order' => $payment->orderId
         ]); 
     }
+
+    protected function saveAddressesToCustomer(): void
+    {
+        // Recupera il Customer associato al carrello o all'utente loggato
+        $customer = $this->cart->customer ?? Auth::user()?->customers()->first();
+
+        // 1. Salva l'indirizzo di spedizione
+        if ($this->cart->shippingAddress) {
+            $this->syncAddressToCustomer(
+                customer: $customer,
+                cartAddress: $this->cart->shippingAddress,
+                isShipping: true,
+                isBilling: $this->shippingIsBilling
+            );
+        }
+
+        // 2. Salva l'indirizzo di fatturazione se diverso da quello di spedizione
+        if ($this->cart->billingAddress) {
+            $this->syncAddressToCustomer(
+                customer: $customer,
+                cartAddress: $this->cart->billingAddress,
+                isShipping: false,
+                isBilling: true
+            );
+        }
+    }
+
+    protected function syncAddressToCustomer(
+        $customer,
+        $cartAddress,
+        bool $isShipping,
+        bool $isBilling
+    ): void {
+        $attributes = [
+            'title' => $cartAddress->title,
+            'first_name' => $cartAddress->first_name,
+            'last_name' => $cartAddress->last_name,
+            'company_name' => $cartAddress->company_name,
+            'line_one' => $cartAddress->line_one,
+            'line_two' => $cartAddress->line_two,
+            'line_three' => $cartAddress->line_three,
+            'city' => $cartAddress->city,
+            'state' => $cartAddress->state,
+            'postcode' => $cartAddress->postcode,
+            'country_id' => $cartAddress->country_id,
+            'delivery_instructions' => $cartAddress->delivery_instructions,
+            'contact_email' => $cartAddress->contact_email,
+            'contact_phone' => $cartAddress->contact_phone,
+        ];
+
+        // Verifica se un indirizzo identico esiste già nella rubrica del cliente
+        $existingAddress = $customer->addresses()
+            ->where('line_one', $attributes['line_one'])
+            ->where('postcode', $attributes['postcode'])
+            ->where('city', $attributes['city'])
+            ->where('country_id', $attributes['country_id'])
+            ->first();
+
+        if ($existingAddress) {
+            return;
+        }
+
+        $hasShippingDefault = $customer->addresses()->where('shipping_default', true)->exists();
+        $hasBillingDefault = $customer->addresses()->where('billing_default', true)->exists();
+
+        $customer->addresses()->create(array_merge($attributes, [
+            'shipping_default' => $isShipping && ! $hasShippingDefault,
+            'billing_default' => $isBilling && ! $hasBillingDefault,
+        ]));
+    }    
 
     /**
      * Return the available countries.
