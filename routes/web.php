@@ -39,10 +39,6 @@ Route::get('/checkout/success/{order?}', function ($order = null) {
     return view('checkout.success', ['order' => $order]);
 })->name('checkout.success');
 
-Route::view('dashboard1', 'dashboard')
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard1');
-
 Route::get('/dashboard', UserDashboard::class)->name('dashboard')
     ->middleware(['auth', 'verified']);
 

@@ -9,6 +9,7 @@ class Page extends Model
     protected $fillable = [
         'title',
         'slug',
+        'type',
         'content',
         'meta_title',
         'meta_description',
@@ -16,8 +17,7 @@ class Page extends Model
         'body',
         'gjs_css',
         'gjs_data',    
-        'json_source',
-        'type'    
+        'json_content'
     ];
 
     protected $casts = [
@@ -25,7 +25,7 @@ class Page extends Model
         'content' => 'array',
         'is_published' => 'boolean',
         'gjs_data' => 'array',
-        'json_source' => 'json',
+        'json_content' => 'json',
     ];
 
     /**

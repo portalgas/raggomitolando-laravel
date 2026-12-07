@@ -10,14 +10,13 @@ return new class extends Migration
     {
         Schema::table('pages', function (Blueprint $table) {
             if (! Schema::hasColumn('pages', 'type')) {
-                $table->enum('type', ['page', 'event', 'model'])
+                $table->enum('type', ['page', 'event', 'model', 'static'])
                 ->default('page')
                 ->after('slug');
             }
 
-            if (! Schema::hasColumn('pages', 'json_source')) {
-                $table->json('json_source')
-                ->after('type');
+            if (! Schema::hasColumn('pages', 'json_content')) {
+                $table->json('json_content')->nullable()->after('type');
             }
 
             if (! Schema::hasColumn('pages', 'deleted_at')) {

@@ -21,5 +21,6 @@ class DatabaseSeeder extends Seeder
         $this->call(ShippingSeeder::class);
         $this->call(OrderSeeder::class);
         $this->call(LanguageSeeder::class);
+        $this->call(PageSeeder::class);
     }
 }
