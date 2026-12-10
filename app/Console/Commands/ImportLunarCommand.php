@@ -24,6 +24,9 @@ use App\Models\Woo;
 
 class ImportLunarCommand extends Command
 {
+    private $_handle_images = false;
+
+
     /*
      * php artisan app:import filename:export-prodotti.xlsx
      */
@@ -155,6 +158,9 @@ class ImportLunarCommand extends Command
     }
 
     private function _setImages($images, $product, $variant=null) {
+
+        if(!$this->_handle_images)
+            return true;
 
         if(empty($images))
             return true;

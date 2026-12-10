@@ -73,6 +73,7 @@
             </div>
         </div>
 
+
         <article class="mt-4 text-gray-700">
             {!! $this->product->translateAttribute('description') !!}
         </article>
@@ -87,6 +88,10 @@
                 wire:key="product-variants-{{ $this->product->id }}"
             />
         </div>
+
+        @include('livewire.components.product-collections', ['product' => $this->product])
+
+        @include('livewire.components.product-tags', ['product' => $this->product])
 
     </div>
 </section>

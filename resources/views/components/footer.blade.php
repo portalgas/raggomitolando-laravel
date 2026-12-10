@@ -3,7 +3,7 @@
 <footer class="bg-neutral-primary-soft">
     <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
         <div class="md:flex md:justify-between">
-          <div class="mb-6 md:mb-0">
+          <div class="mb-6 md:mb-0 mx-4">
               <a href="https://www.raggomitolando.it" class="flex items-center">
                   <img src="https://www.raggomitolando.it/wp-content/uploads/2021/03/logo_raggomitolando.png" class="h-7 me-3" alt="FlowBite Logo" />
                   <span class="text-heading self-center text-2xl font-semibold whitespace-nowrap">Raggomitolando</span>

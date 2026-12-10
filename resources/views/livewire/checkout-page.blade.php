@@ -11,8 +11,10 @@
                         @foreach ($cart->lines as $line)
                             <div class="flex items-center py-4"
                                  wire:key="cart_line_{{ $line->id }}">
-                                <img class="object-cover w-16 h-16 rounded"
-                                     src="{{ $line->purchasable->getThumbnail()->getUrl() }}" />
+                                @if (!empty($line->purchasable->getThumbnail()))
+                                    <img class="object-cover w-16 h-16 rounded"
+                                        src="{{ $line->purchasable->getThumbnail()->getUrl() }}" />
+                                @endif
 
                                 <div class="flex-1 ml-4">
                                     <p class="text-sm font-medium max-w-[35ch]">
@@ -94,6 +96,8 @@
                     'type' => 'billing',
                     'step' => $steps['billing_address'],
                 ])
+
+                <livewire:components.coupon-form>
 
                 @include('partials.checkout.payment', [
                     'step' => $steps['payment'],

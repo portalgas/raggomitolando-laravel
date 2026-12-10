@@ -91,6 +91,20 @@ return [
             'prefix_indexes' => true,
         ],
 
+        'external_db' => [
+            'driver' => env('EXTERNAL_DB_CONNECTION', 'mysql'),
+            'host' => env('EXTERNAL_DB_HOST', '127.0.0.1'),
+            'port' => env('EXTERNAL_DB_PORT', '3306'),
+            'database' => env('EXTERNAL_DB_DATABASE', ''),
+            'username' => env('EXTERNAL_DB_USERNAME', ''),
+            'password' => env('EXTERNAL_DB_PASSWORD', ''),
+            'charset' => env('EXTERNAL_DB_CHARSET', 'utf8mb4'),
+            'collation' => env('EXTERNAL_DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'strict' => true,
+            'engine' => null,
+        ],        
+
     ],
 
     /*

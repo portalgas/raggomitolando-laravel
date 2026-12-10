@@ -21,6 +21,8 @@ class CollectionPage extends Component
                 'element.thumbnail',
                 'element.products.variants.basePrices',
                 'element.products.defaultUrl',
+                'element.children.defaultUrl',
+                'element.children.thumbnail',
             ]
         );
 

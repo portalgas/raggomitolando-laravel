@@ -3,6 +3,10 @@
 namespace App\Modifiers;
 
 use Lunar\Models\Cart;
+use Lunar\Models\TaxClass;
+use Lunar\DataTypes\Price;
+use Lunar\Facades\ShippingManifest;
+use Lunar\DataTypes\ShippingOption;
 
 class ShippingModifier
 {
@@ -16,13 +20,13 @@ class ShippingModifier
          */
 
         if(config('lunar.shipping-tables.enabled') == false){
-            \Lunar\Facades\ShippingManifest::addOption(
-                new \Lunar\DataTypes\ShippingOption(
+            ShippingManifest::addOption(
+                new ShippingOption(
                     name: 'Consegna Basic',
                     description: 'Consegna Basic',
                     identifier: 'BASDEL',
-                    price: new \Lunar\DataTypes\Price(500, $cart->currency, 1),
-                    taxClass: \Lunar\Models\TaxClass::getDefault()
+                    price: new Price(500, $cart->currency, 1),
+                    taxClass: TaxClass::getDefault()
                 )
             );
         }

@@ -1,10 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Livewire\Home;
 use App\Livewire\CheckoutPage;
 use App\Livewire\CheckoutSuccessPage;
 use App\Livewire\CollectionPage;
-use App\Livewire\Home;
+use App\Livewire\TagPage;
 use App\Livewire\ProductPage;
 use App\Livewire\SearchPage;
 use App\Livewire\Frontend\UserDashboard;
@@ -26,6 +27,8 @@ use App\Models\Page;
 Route::get('/', Home::class);
 
 Route::get('/collections/{slug}', CollectionPage::class)->name('collection.view');
+
+Route::get('/tags/{slug}', TagPage::class)->name('tag.view');
 
 Route::get('/products/{slug}', ProductPage::class)->name('product.view');
 

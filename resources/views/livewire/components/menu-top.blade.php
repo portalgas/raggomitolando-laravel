@@ -4,7 +4,7 @@
 
     <ul class="flex items-center space-x-4 m-5">
       <li>
-        <a href="#" id="topMenuEventi" data-dropdown-toggle="multi-dropdown-eventi" class="flex items-center px-3 py-2 rounded-md hover:bg-gray-100 hover:text-gray-900 transition-colors">
+        <a href="#" id="topMenuEventi" data-dropdown-toggle="multi-dropdown-eventi" data-dropdown-trigger="hover" class="flex items-center px-3 py-2 rounded-md hover:bg-gray-100 hover:text-gray-900 transition-colors">
           Eventi
           <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
         </a>    
@@ -20,7 +20,7 @@
             <li><a href="https://www.raggomitolando.com/febbraio-2026-corsi-di-magliauncinetto-e-molto-altro/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Febbraio 2026</a></li>
             <li><a href="https://www.raggomitolando.com/gennaio-2026-corsi-di-magliauncinetto-e-molto-altro/" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Gennaio 2026</a></li>
             <li>
-                <button id="doubleDropdownButton" data-dropdown-toggle="doubleDropdown" data-dropdown-placement="right-start" type="button" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+                <button id="doubleDropdownButton" data-dropdown-toggle="doubleDropdown" data-dropdown-trigger="hover" data-dropdown-placement="right-start" type="button" class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">
                 2025
                   <svg class="h-4 w-4 ms-auto rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
                 </button>
@@ -43,7 +43,7 @@
         </div>
     </li>
     <li>
-        <a href="/il-nostro-progetto" id="topMenuNostroProgetto" data-dropdown-toggle="multi-dropdown-nostro-progetto" class="flex items-center px-3 py-2 rounded-md hover:bg-gray-100 hover:text-gray-900 transition-colors">
+        <a href="/il-nostro-progetto" id="topMenuNostroProgetto" data-dropdown-toggle="multi-dropdown-nostro-progetto" data-dropdown-trigger="hover" class="flex items-center px-3 py-2 rounded-md hover:bg-gray-100 hover:text-gray-900 transition-colors">
         Il nostro progetto
           <svg class="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg>
         </a>    
