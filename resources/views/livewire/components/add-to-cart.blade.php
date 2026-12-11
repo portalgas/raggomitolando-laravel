@@ -42,7 +42,7 @@
 
         <button
             type="submit"
-            class="inline-flex h-12 items-center justify-center gap-2 w-full px-6 py-4 text-sm font-medium text-center text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-50"
+            class="inline-flex h-12 items-center justify-center gap-2 w-full px-6 py-4 text-sm font-medium text-center text-white bg-green-600 rounded-lg hover:bg-green-700 disabled:opacity-50"
             wire:click.prevent="addToCart"
             wire:loading.attr="disabled"
         >

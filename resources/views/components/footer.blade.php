@@ -1,7 +1,7 @@
 
 
 <footer class="bg-neutral-primary-soft">
-    <div class="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
+    <div class="mx-auto w-full max-w-screen-2xl p-4 py-6 lg:py-8">
         <div class="md:flex md:justify-between">
           <div class="mb-6 md:mb-0 mx-4">
               <a href="https://www.raggomitolando.it" class="flex items-center">

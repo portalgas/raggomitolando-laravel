@@ -7,6 +7,7 @@ use Throwable;
 use Lunar\FieldTypes\Text;
 use Lunar\FieldTypes\TranslatedText;
 use Lunar\Models\Collection;
+use Lunar\Models\Product;
 use Lunar\Models\Url;
 
 class ImportWoosMoreDatasCommand extends Command
@@ -25,6 +26,65 @@ class ImportWoosMoreDatasCommand extends Command
     {
     
         $this->info('Connessione al database esterno...');
+
+        $this->_setProductMetaTag();
+        $this->_setCollectionsDescription();
+
+        return self::SUCCESS;
+    }
+
+    private function _setProductMetaTag() {
+        $this->info('_setProductMetaTag');
+
+        try {
+            $results = DB::connection('external_db')
+                ->select('SELECT 
+                            post_id, meta_value, post_name 
+                        FROM wp_raggomitolando.to_postmeta, to_posts 
+                        WHERE 
+                            to_postmeta.post_id = to_posts.id
+                            and meta_key = :meta_key
+                            and post_type = :post_type', 
+                    ['meta_key' => '_yoast_wpseo_metadesc', 'post_type' => 'product']);
+
+            $this->info('Record trovati: ' . count($results));
+
+            foreach ($results as $result) {
+                dump('tratto post_name '.$result->post_name);
+
+                $url = Url::where('slug', $result->post_name)
+                    ->where('element_type', (new Product)->getMorphClass())
+                    ->with('element')
+                    ->first();
+
+                if(empty($url)) continue;
+                
+                $product = $url->element;
+
+                $attributeData = $product->attribute_data;
+                // Recupera le traduzioni esistenti se già presenti, altrimenti crea una collection vuota
+                $translations = isset($attributeData['meta_description']) && $attributeData['meta-description'] instanceof TranslatedText
+                    ? $attributeData['meta_description']->getValue()
+                    : collect();
+
+                $translations->put('it', new Text($result->meta_value));
+                $attributeData['meta_description'] = new TranslatedText($translations);
+
+                $product->attribute_data = $attributeData;
+                $product->save();
+
+                
+
+            }
+            return self::SUCCESS;
+        } catch (Throwable $e) {
+            $this->error('Errore durante la query: ' . $e->getMessage());
+            return self::FAILURE;
+        }
+    }
+
+    private function _setCollectionsDescription() {
+        $this->info('setCollectionsDescription');
 
         try {
             $results = DB::connection('external_db')
@@ -58,13 +118,10 @@ class ImportWoosMoreDatasCommand extends Command
                 $collection->save();
 
             }
-
             return self::SUCCESS;
         } catch (Throwable $e) {
             $this->error('Errore durante la query: ' . $e->getMessage());
             return self::FAILURE;
         }
-
-        return self::SUCCESS;
     }
 }

@@ -93,7 +93,7 @@
 
     <!-- Pulsante Indietro -->
     <div class="mt-6">
-        <a href="{{ route('profile') }}" class="text-indigo-600 hover:underline text-sm font-medium">
+        <a href="{{ route('profile') }}" class="text-green-600 hover:underline text-sm font-medium">
             &larr; Torna alla lista ordini
         </a>
     </div>

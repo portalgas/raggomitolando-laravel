@@ -49,7 +49,7 @@
                                     </span>
                                 </td>
                                 <td class="py-3 px-4 text-right">
-                                    <a href="{{ route('orders.show', $order->id) }}" class="text-indigo-600 hover:underline">
+                                    <a href="{{ route('orders.show', $order->id) }}" class="text-green-600 hover:underline">
                                     {{ __('user/order.btn.view') }}
                                     </a>
                                 </td>

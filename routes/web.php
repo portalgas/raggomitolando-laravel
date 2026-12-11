@@ -26,11 +26,14 @@ use App\Models\Page;
 
 Route::get('/', Home::class);
 
-Route::get('/collections/{slug}', CollectionPage::class)->name('collection.view');
+
+Route::get('/categoria-prodotto/{slug}', CollectionPage::class)->name('collection.view');
+Route::redirect('/collections/{slug}', '/prodotto/{slug}', 301); // Redirect 301 dal vecchio URL per non perdere SEO e vecchi link
 
 Route::get('/tags/{slug}', TagPage::class)->name('tag.view');
 
-Route::get('/products/{slug}', ProductPage::class)->name('product.view');
+Route::get('/prodotto/{slug}', ProductPage::class)->name('product.view');
+Route::redirect('/products/{slug}', '/prodotto/{slug}', 301); // Redirect 301 dal vecchio URL per non perdere SEO e vecchi link
 
 Route::get('search', SearchPage::class)->name('search.view');
 

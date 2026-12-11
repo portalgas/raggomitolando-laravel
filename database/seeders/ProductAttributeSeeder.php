@@ -58,5 +58,82 @@ class ProductAttributeSeeder extends Seeder
         if ($productType) {
             $productType->mappedAttributes()->syncWithoutDetaching([$attribute->id]);
         }
+
+        /* 
+         * seo
+         * */
+        $attributeGroup = AttributeGroup::firstOrCreate(
+            [
+                'attributable_type' => 'product', 
+                'handle' => 'product-seo'],
+            [
+                'name' => [
+                    'it' => 'Seo'
+                ],
+                'position' => 2,
+                'attributable_type' => 'product',
+            ]
+        );
+
+        $attribute = Attribute::firstOrCreate(
+            [
+                'handle' => 'meta_title',
+                'attribute_type' => 'product',
+            ],
+            [
+                'attribute_group_id' => $attributeGroup->id,
+                'name' => [
+                    'it' => 'Meta Title'
+                ],
+                'description' => ['it' => ''],
+                'type' => TranslatedText::class,  
+                'section' => 'main',
+                'searchable' => false,            // Se deve essere cercabile sul sito
+                'filterable' => false,           // Se deve fare da filtro
+                'required' => false,             // Obbligatorietà nel form
+                'system' => false,               // Se true non sarà eliminabile dall'Admin Hub
+                'position' => 1,                 // Ordine di visualizzazione nel form
+                'configuration' => [             // Impostazioni campo (es. Richtext o Textarea)
+                    'richtext' => false,
+                ],
+            ]
+        );
+
+        $productType = ProductType::first();
+
+        if ($productType) {
+            $productType->mappedAttributes()->syncWithoutDetaching([$attribute->id]);
+        }  
+
+        $attribute = Attribute::firstOrCreate(
+            [
+                'handle' => 'meta_description',
+                'attribute_type' => 'product',
+            ],
+            [
+                'attribute_group_id' => $attributeGroup->id,
+                'name' => [
+                    'it' => 'Meta Description'
+                ],
+                'description' => ['it' => ''],
+                'type' => TranslatedText::class,  
+                'section' => 'main',
+                'searchable' => false,            // Se deve essere cercabile sul sito
+                'filterable' => false,           // Se deve fare da filtro
+                'required' => false,             // Obbligatorietà nel form
+                'system' => false,               // Se true non sarà eliminabile dall'Admin Hub
+                'position' => 2,                 // Ordine di visualizzazione nel form
+                'configuration' => [             // Impostazioni campo (es. Richtext o Textarea)
+                    'richtext' => false,
+                ],
+            ]
+        );
+
+        $productType = ProductType::first();
+
+        if ($productType) {
+            $productType->mappedAttributes()->syncWithoutDetaching([$attribute->id]);
+        }        
     }
 }
+

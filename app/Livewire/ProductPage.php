@@ -14,6 +14,9 @@ class ProductPage extends Component
 {
     use FetchesUrls;
 
+    public string $metaTitle = '';
+    public string $metaDescription = '';
+
     /**
      * The selected option values.
      */
@@ -39,6 +42,10 @@ class ProductPage extends Component
         $this->selectedOptionValues = $this->productOptions->mapWithKeys(function ($data) {
             return [$data['option']->id => $data['values']->first()->id];
         })->toArray();
+
+        $this->metaTitle = $this->product->translateAttribute('meta_title')?: $this->product->translateAttribute('name');
+        $this->metaTitle = env('META_TITLE').' '.$this->metaTitle;
+        $this->metaDescription = $this->product->translateAttribute('meta_description') ?: \Illuminate\Support\Str::limit(strip_tags((string) $this->product->translateAttribute('description')), 160);
     }
 
     /**
@@ -110,6 +117,9 @@ class ProductPage extends Component
 
     public function render(): View
     {
-        return view('livewire.product-page');
+        return view('livewire.product-page')->layoutData([
+            'metaTitle' => $this->metaTitle ?: env('META_TITLE'),
+            'metaDescription' => $this->metaDescription ?: env('META_DESCRIPTION'),
+        ]);
     }
 }

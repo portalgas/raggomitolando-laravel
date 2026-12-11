@@ -1,9 +1,9 @@
 <!-- Banner in evidenza per utenti non loggati -->
 @guest
-    <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-4 mb-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3" 
+    <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3" 
          x-data="{ showLoginModal: false }">
         <div class="flex items-center space-x-3">
-            <svg class="w-6 h-6 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 text-green-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
             </svg>
             <span class="text-sm text-gray-700 font-medium">
@@ -12,7 +12,7 @@
         </div>
         <button @click="showLoginModal = true" 
                 type="button" 
-                class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 underline focus:outline-none">
+                class="text-sm font-semibold text-green-600 hover:text-green-800 underline focus:outline-none">
             Fai clic qui per accedere
         </button>
 
@@ -38,7 +38,7 @@
                     <div class="mb-4">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
                         <input type="email5" wire:model="loginEmail" 
-                               class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm border p-2.5" 
+                               class="w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm border p-2.5" 
                                required>
                         @error('loginEmail') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
                     </div>
@@ -46,7 +46,7 @@
                     <div class="mb-6">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
                         <input type="password" wire:model="loginPassword" 
-                               class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm border p-2.5" 
+                               class="w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm border p-2.5" 
                                required>
                         @error('loginPassword') <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span> @enderror
                     </div>
@@ -57,7 +57,7 @@
                             Annulla
                         </button>
                         <button type="submit" 
-                                class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700 shadow-sm">
+                                class="px-4 py-2 bg-green-600 text-white rounded-md text-sm font-medium hover:bg-green-700 shadow-sm">
                             Accedi e compila i dati
                         </button>
                     </div>
