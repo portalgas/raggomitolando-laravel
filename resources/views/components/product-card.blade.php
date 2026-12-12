@@ -18,7 +18,7 @@
 
     <p class="mt-1 text-sm text-gray-600">
         <span class="sr-only">
-            Price
+            Importo
         </span>
 
         <x-product-price :product="$product" />

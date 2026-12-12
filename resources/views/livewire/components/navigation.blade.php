@@ -24,9 +24,6 @@
                     @endif
                 @endforeach
                 <li>
-                    <a href="" class="whitespace-nowrap block py-2 px-3 text-heading hover:text-fg-brand border-b border-light hover:bg-neutral-secondary-soft md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0" aria-current="page">Offerta</a>
-                </li>
-                <li>
                     <a href="" class="whitespace-nowrap block py-2 px-3 text-heading hover:text-fg-brand border-b border-light hover:bg-neutral-secondary-soft md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0" aria-current="page">Modelli</a>
                 </li>
             </ul>

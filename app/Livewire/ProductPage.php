@@ -51,14 +51,16 @@ class ProductPage extends Component
     /**
      * Computed property to get variant.
      */
-    public function getVariantProperty(): ProductVariant
+    public function getVariantProperty(): ProductVariant | null
     {
-        return $this->product->variants->first(function ($variant) {
+        $product = $this->product->variants->first(function ($variant) {
             return ! $variant->values->pluck('id')
                 ->diff(
                     collect($this->selectedOptionValues)->values()
                 )->count();
         });
+
+        return $product;
     }
 
     /**
@@ -104,7 +106,7 @@ class ProductPage extends Component
      */
     public function getImageProperty(): ?Media
     {
-        if (count($this->variant->images)) {
+        if ($this->variant && count($this->variant->images)) {
             return $this->variant->images->first();
         }
 

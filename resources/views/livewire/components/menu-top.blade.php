@@ -1,6 +1,6 @@
 <main class="flex justify-between items-center gap-4 px-4">
   <a href="/" rel="home" aria-current="page">
-    <img width="198" height="34" src="https://www.raggomitolando.com/wp-content/uploads/2021/05/logo-label-no-motto.png" alt="logo raggomitolando" decoding="async"></a>
+    <img width="198" height="34" src="/images/logo-label-no-motto.png" alt="logo raggomitolando" decoding="async"></a>
 
     <ul class="flex items-center space-x-4 m-5">
       <li>

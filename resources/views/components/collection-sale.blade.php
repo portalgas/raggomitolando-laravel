@@ -1,8 +1,8 @@
 <section>
-    <div class="p-8 overflow-hidden border-4 border-gray-900 rounded-lg">
+    <div class="p-8 overflow-hidden border-4 border-gray-200 rounded-lg">
         <div class="sm:py-32 sm:relative">
             <div>
-                <h2 class="text-3xl font-extrabold sm:text-5xl">
+                <h2 class="text-2xl font-bold sm:text-4xl color-primary">
                     {{ $this->saleCollection->translateAttribute('name') }}
                 </h2>
 
@@ -16,7 +16,7 @@
                    class="inline-block px-5 py-3 mt-6 text-sm font-medium text-white bg-black rounded-lg hover:ring-1 hover:ring-black"
                    wire:navigate
                 >
-                    Shop the Sale
+                    Prodotti in saldo
                 </a>
             </div>
 

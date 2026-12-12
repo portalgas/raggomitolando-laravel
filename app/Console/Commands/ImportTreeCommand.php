@@ -128,9 +128,7 @@ class ImportTreeCommand extends Command
 
                                 $this->info(json_encode($datas, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
-                                if (1==1) {
-                                    $collection = Collection::create($datas, $parentCollection);
-                                }
+                                $collection = Collection::create($datas, $parentCollection);
                             }
                             else {
                                 if(!empty($parent_name))
@@ -145,6 +143,12 @@ class ImportTreeCommand extends Command
                     
                 });            
             } // end foreach ($woos as $numResult => $woo)
+
+            /*
+            * creo la collection Offerte
+            */
+            $collection = $this->_createCollectionSale($group);            
+
         } catch (\Throwable $e) {
             $this->error("Errore durante l'elaborazione alla riga con id {$woo->id}: " . $e->getMessage());
             return Command::FAILURE;
@@ -152,4 +156,17 @@ class ImportTreeCommand extends Command
 
         return Command::SUCCESS;
     } 
+
+    private function _createCollectionSale($group) {
+
+        $datas = ['collection_group_id' => $group->id,
+                    'attribute_data' => [
+                    'name' => new TranslatedText([
+                        'it' => new Text('Offerte')])
+                ]];  
+        
+        $this->info(json_encode($datas, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+
+        return Collection::create($datas, null);
+    }
 }

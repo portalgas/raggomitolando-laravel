@@ -8,6 +8,7 @@ use App\Livewire\CollectionPage;
 use App\Livewire\TagPage;
 use App\Livewire\ProductPage;
 use App\Livewire\SearchPage;
+use App\Livewire\AccessoRapidoPage;
 use App\Livewire\Frontend\UserDashboard;
 use App\Livewire\Frontend\UserProfile;
 use App\Livewire\Frontend\OrderDetail;
@@ -57,6 +58,8 @@ require __DIR__.'/auth.php';
 Route::get('/orders/{order}', OrderDetail::class)
     ->middleware('auth')
     ->name('orders.show');
+
+Route::get('accesso-rapido', AccessoRapidoPage::class)->name('accesso-rapido.view');
 
 Route::get('/{slug}', function (string $slug) {
     $page = Page::where('slug', $slug)

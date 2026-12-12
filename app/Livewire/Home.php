@@ -6,6 +6,7 @@ use Illuminate\View\View;
 use Livewire\Component;
 use Lunar\Models\Collection;
 use Lunar\Models\Url;
+use Lunar\Models\Product;
 
 class Home extends Component
 {
@@ -14,7 +15,7 @@ class Home extends Component
      */
     public function getSaleCollectionProperty(): Collection | null
     {
-        return Url::whereElementType((new Collection)->getMorphClass())->whereSlug('sale')->first()?->element ?? null;
+        return Url::whereElementType((new Collection)->getMorphClass())->whereSlug('offerte')->first()?->element ?? null;
     }
 
     /**
@@ -34,6 +35,33 @@ class Home extends Component
         });
 
         return $saleImages->chunk(2);
+    }
+
+    /**
+     * Return the discuount products
+     */
+    public function getProductDiscountsProperty(): \Illuminate\Database\Eloquent\Collection | null
+    {
+        $discountedPriceConstraint = function ($query) {
+            $query->whereNotNull('compare_price')
+                ->whereColumn('compare_price', '>', 'price');
+        };
+        
+        $products = Product::query()
+            ->whereHas('variants.prices', $discountedPriceConstraint)
+            ->with([
+                'variants' => function ($query) use ($discountedPriceConstraint) {
+                    $query->whereHas('prices', $discountedPriceConstraint)
+                        ->with([
+                            'prices' => $discountedPriceConstraint,
+                            'images',
+                        ]);
+                },
+                'defaultUrl',
+            ])
+            ->get();
+                
+        return $products;
     }
 
     /**

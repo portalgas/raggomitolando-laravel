@@ -143,6 +143,21 @@ class ImportLunarCommand extends Command
                             $this->_setImages($woo_child->imgs, $product, $variant);
 
                         } // end foreach ($woo_childs as $numResult => $woo_child)
+                    }
+                    else {
+                        /*
+                         * il prodotto non ha varianti, creo quella di default
+                         */
+                        empty($woo->stock) ? $stock = 0: $stock = $woo->stock;
+                        empty($woo->sku) ? $sku = '-': $sku = $woo->sku;
+
+                        $variant = ProductVariant::create([
+                            'product_id'   => $product->id,
+                            'sku'          => $sku,
+                            'tax_class_id' => $taxClass->id,
+                            'stock'        => $stock, 
+                            'purchasable'  => 'always',        // 'always', 'in_stock', o 'backorder'
+                        ]);
                     } // end if($woo_childs->count()>0)
                 });            
             } // end foreach ($woos as $numResult => $woo)

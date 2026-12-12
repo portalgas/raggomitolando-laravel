@@ -98,6 +98,17 @@ class PageSeeder extends Seeder
             'meta_description' => ''
         ]);    
 
+        $page = Page::create([            
+            'title' => [
+                'it' => 'I nostri marchi di filati, ferri e uncinetti',
+            ],
+            'slug' => 'i-nostri-marchi-di-filati-ferri-e-uncinetti',
+            'type' => 'static',
+            'is_published' => true,
+            'meta_title' => '',
+            'meta_description' => ''
+        ]);    
+
         $page = Page::create([
             'title' => [
                 'it' => 'Settembre 2026 - corsi di maglia uncinetto workshop e molto altro',
