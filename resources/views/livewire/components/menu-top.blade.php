@@ -2,7 +2,10 @@
   <a href="/" rel="home" aria-current="page">
     <img width="198" height="34" src="/images/logo-label-no-motto.png" alt="logo raggomitolando" decoding="async"></a>
 
-    <ul class="flex items-center space-x-4 m-5">
+    <ul class="flex items-center space-x-4">
+      <li>
+        <x-header.search class="max-w-sm mr-4" />
+      </li>
       <li>
         <a href="#" id="topMenuEventi" data-dropdown-toggle="multi-dropdown-eventi" data-dropdown-trigger="hover" class="flex items-center px-3 py-2 rounded-md hover:bg-gray-100 hover:text-gray-900 transition-colors">
           Eventi

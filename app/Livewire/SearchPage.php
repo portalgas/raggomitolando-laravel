@@ -28,7 +28,7 @@ class SearchPage extends Component
      * Return the search results.
      */
     public function getResultsProperty(): LengthAwarePaginator
-    {
+    {   
         return Product::search($this->term)->paginate(50);
     }
 

@@ -1,10 +1,11 @@
 <nav class="bg-neutral-primary-soft border-default">
-    <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-2xl p-4">
-        <button data-collapse-toggle="mega-menu-full" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-lg md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-default" aria-controls="mega-menu-full" aria-expanded="false">
+    <div class="flex flex-wrap justify-center items-center mx-auto pb-4">
+        <!-- Tailwind v3 -->
+        <!-- button data-collapse-toggle="mega-menu-full" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-lg !md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-default" aria-controls="mega-menu-full" aria-expanded="false">
             <span class="sr-only">Apri menù principale</span>
             <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
-        </button>
-        <div id="mega-menu-full" class="items-center justify-between hidden-fractis w-full md:flex md:w-auto md:order-1">
+        </button -->
+        <div id="mega-menu-full" class="items-center justify-center hidden-fractis w-full md:flex md:w-auto md:order-1">
             <ul class="flex flex-col-fractis mt-4 font-medium md:flex-row md:mt-0 md:space-x-8 rtl:space-x-reverse">
                 @foreach($this->collections as $rootCollection)
                     @php
@@ -24,7 +25,7 @@
                     @endif
                 @endforeach
                 <li>
-                    <a href="" class="whitespace-nowrap block py-2 px-3 text-heading hover:text-fg-brand border-b border-light hover:bg-neutral-secondary-soft md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0" aria-current="page">Modelli</a>
+                    <a href="/lasciati-ispirare-dai-nostri-modelli-a-maglia-e-all-uncinetto-per-principianti-e-per-le-piu-esperte" class="whitespace-nowrap block py-2 px-3 text-heading hover:text-fg-brand border-b border-light hover:bg-neutral-secondary-soft md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0" aria-current="page">Modelli</a>
                 </li>
             </ul>
         </div>

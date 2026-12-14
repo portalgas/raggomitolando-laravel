@@ -57,7 +57,7 @@
     </div>
 
     <!-- Striscia fotografica orizzontale 100% con effetto zoom al hover -->
-    <div class="flex h-45 w-full overflow-hidden sm:h-64">
+    <div class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] flex h-56 w-screen overflow-hidden sm:h-64">
         <div class="h-full flex-1 overflow-hidden">
             <img
                 src="/images/varie-puntocroce.jpeg"
@@ -97,9 +97,9 @@
             <h2 class="font-serif text-3xl font-normal tracking-wide text-[#549d51] sm:text-4xl">
                 Perchè scegliere noi?
             </h2>
-            <!-- Icona decorativa pecorella (sostituibile con il tuo SVG/PNG dedicato) -->
+            <!-- Icona decorativa pecorella -->
             <div class="mt-2 text-gray-700">
-                <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="h-20 w-20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 10.5c-.8 0-1.5-.7-1.5-1.5 0-.6.4-1.2 1-1.4C8.3 6.2 9.5 5 11 5c.4 0 .7.1 1 .2.3-.1.6-.2 1-.2 1.5 0 2.7 1.2 3 2.6.6.2 1 .8 1 1.4 0 .8-.7 1.5-1.5 1.5M9 11v4a3 3 0 0 0 6 0v-4m-4.5 1.5h.01M13.5 12.5h.01" />
                 </svg>
             </div>

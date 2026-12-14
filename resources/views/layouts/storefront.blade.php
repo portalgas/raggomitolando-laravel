@@ -38,7 +38,7 @@
         @livewire('components.menu-top')
         @livewire('components.navigation')
     
-        <main class="mx-auto w-full max-w-screen-2xl">
+        <main class="">
             {{ $slot }}
         </main>
 

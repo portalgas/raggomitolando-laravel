@@ -7,7 +7,7 @@
     <x-cards-models />
 
     <div class="max-w-screen-xl px-4 py-12 mx-auto space-y-12 sm:px-6 lg:px-8">
-        @if ($this->productDiscounts)
+        @if ($this->productDiscounts->count()>0)
             <x-products-disconts />
         @endif
 

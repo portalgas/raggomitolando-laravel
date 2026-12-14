@@ -1,7 +1,5 @@
 <div class="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4 gap-4 max-w-7xl mx-auto px-4 justify-center">
 
-
-
     <div class="bg-neutral-primary-soft block max-w-sm border border-default rounded-base shadow-xs">
         <a href="#">
             <img class="rounded-t-base" src="https://www.raggomitolando.com/wp-content/uploads/2026/01/calzino-consalvi-kal-225x300.webp" alt="" />

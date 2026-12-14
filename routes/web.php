@@ -8,6 +8,7 @@ use App\Livewire\CollectionPage;
 use App\Livewire\TagPage;
 use App\Livewire\ProductPage;
 use App\Livewire\SearchPage;
+use App\Livewire\ModelliPage;
 use App\Livewire\AccessoRapidoPage;
 use App\Livewire\Frontend\UserDashboard;
 use App\Livewire\Frontend\UserProfile;
@@ -60,6 +61,8 @@ Route::get('/orders/{order}', OrderDetail::class)
     ->name('orders.show');
 
 Route::get('accesso-rapido', AccessoRapidoPage::class)->name('accesso-rapido.view');
+
+Route::get('/lasciati-ispirare-dai-nostri-modelli-a-maglia-e-all-uncinetto-per-principianti-e-per-le-piu-esperte', ModelliPage::class)->name('modelli.view');
 
 Route::get('/{slug}', function (string $slug) {
     $page = Page::where('slug', $slug)

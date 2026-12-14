@@ -9,6 +9,7 @@ use Lunar\FieldTypes\TranslatedText;
 use Lunar\Models\Collection;
 use Lunar\Models\Product;
 use Lunar\Models\Url;
+use App\Models\Page;
 
 class ImportWoosMoreDatasCommand extends Command
 {
@@ -27,11 +28,63 @@ class ImportWoosMoreDatasCommand extends Command
     
         $this->info('Connessione al database esterno...');
 
+        $this->_setModels();exit;
         $this->_setProductMetaTag();
         $this->_setCollectionsDescription();
 
         return self::SUCCESS;
     }
+
+
+    private function _setModels() {
+        $this->info('setModels');
+
+        $models = [];
+        $i=0;
+        $models[$i] = "morbido-pizzo-ai-ferri";
+        $i++;
+        $models[$i] = "slipstravaganza-di-steven-west";
+        $i++;
+        $models[$i] = "workshop-per-emporium";
+        $i++;
+        $models[$i] = "la-mia-prima-fascia-ai-ferri";
+        $i++;
+        $models[$i] = "morbide-ferri-due-modelli";
+
+        try {
+            foreach($models as $model) {
+
+                $result = DB::connection('external_db')
+                                    ->selectOne('SELECT * FROM to_posts WHERE post_name = :post_name', ['post_name' => $model]);
+
+                $this->info('ricerco articolo con slug ['.$model.']');
+                if(empty($result)) {
+                    $this->errore('nessun articolo con slug ['.$model.']');
+                    continue;
+                }
+
+                $page = Page::create([
+                    'title' => [
+                        'it' => $result->post_title,
+                    ],
+                    'slug' => $model,
+                    'content' =>  [
+                        'it' => $result->post_content,
+                    ],
+                    'type' => 'model',
+                    'is_published' => true,
+                    'meta_title' => $result->post_title,
+                    'meta_description' => 'Su Raggomitolando trovi articoli con modelli lavorati ai ferri, circolari o in piano, pattern per principianti ed esperte, scoprili tutti!'
+                ]);
+
+            } // end foreach($models as $model)
+
+            return self::SUCCESS;
+        } catch (Throwable $e) {
+            $this->error('Errore durante la query: ' . $e->getMessage());
+            return self::FAILURE;
+        }
+    }    
 
     private function _setProductMetaTag() {
         $this->info('_setProductMetaTag');

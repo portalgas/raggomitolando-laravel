@@ -24,7 +24,7 @@ use App\Models\Woo;
 
 class ImportLunarCommand extends Command
 {
-    private $_handle_images = false;
+    private $_handle_images = true;
 
 
     /*
@@ -43,6 +43,8 @@ class ImportLunarCommand extends Command
 
     public function handle(): int
     {
+        ini_set('memory_limit', '1024M');
+
         $this->_default_language = Language::getDefault();
         $productType = ProductType::first() ?? ProductType::create(['name' => 'Generale']);
         $currency    = Currency::getDefault();
@@ -166,7 +168,7 @@ class ImportLunarCommand extends Command
           //  dump($woo);
           //  dump($woo_child);
             $this->error("Errore durante l'elaborazione alla riga con id {$woo->id}: " . $e->getMessage());
-            return Command::FAILURE;
+            // return Command::FAILURE; continuo l'elaborazione
         }
 
         return Command::SUCCESS;

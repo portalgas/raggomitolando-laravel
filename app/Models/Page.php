@@ -44,4 +44,42 @@ class Page extends Model
             ?? $values[config('app.fallback_locale')]
             ?? (reset($values) ?: '');
     }
+
+    public function translateAttribute(string $attribute, ?string $locale = null): ?string
+    {
+        $raw = $this->getAttribute($attribute);
+
+        if (is_null($raw) || $raw === '') {
+            return null;
+        }
+
+        if (is_array($raw)) {
+            $data = $raw;
+        } elseif (is_string($raw)) {
+            $decoded = json_decode($raw, true);
+            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                $data = $decoded;
+            } else {
+                return $raw; // testo semplice non JSON
+            }
+        } else {
+            return (string) $raw;
+        }
+
+        $targetLocale = $locale ?? app()->getLocale();
+
+        foreach ([$targetLocale, 'it', 'en'] as $lang) {
+            if (!empty($data[$lang]) && is_string($data[$lang])) {
+                return $data[$lang];
+            }
+        }
+
+        foreach ($data as $value) {
+            if (!empty($value) && is_string($value)) {
+                return $value;
+            }
+        }
+
+        return null;
+    }    
 }
