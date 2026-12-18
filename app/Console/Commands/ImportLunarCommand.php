@@ -24,7 +24,7 @@ use App\Models\Woo;
 
 class ImportLunarCommand extends Command
 {
-    private $_handle_images = true;
+    private $_handle_images = false;
 
 
     /*
@@ -65,7 +65,7 @@ class ImportLunarCommand extends Command
         try {
             foreach ($woos as $numResult => $woo) {
                 
-                $this->info("Elaboro riga: " . ($numResult + 1) . " name [$woo->name] id [$woo->id]");
+                $this->info("Elaboro riga: [" . ($numResult + 1) . "] name [$woo->name] woos.id [$woo->id]");
 
                 DB::transaction(function () use ($woo, $productType, $currency, $taxClass, $colorOption) {
         
@@ -109,7 +109,7 @@ class ImportLunarCommand extends Command
                     $woo_childs = Woo::where('parent_post_id', $woo->post_id)->get();
                     if($woo_childs->count()>0) {
                         /*
-                        * al prodotto associo l'opzione (colour)
+                        * al prodotto associo l'opzione (colore o dimensione)
                         */
                         $product->productOptions()->syncWithoutDetaching([$colorOption->id => ['position' => 1]]);
 
@@ -263,7 +263,7 @@ class ImportLunarCommand extends Command
             
             $result = $brand->id;
         }
-
+    
         return $result;
     }
 

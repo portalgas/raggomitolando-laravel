@@ -3,6 +3,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Throwable;
 use Lunar\FieldTypes\Text;
 use Lunar\FieldTypes\TranslatedText;
@@ -28,7 +29,7 @@ class ImportWoosMoreDatasCommand extends Command
     
         $this->info('Connessione al database esterno...');
 
-        $this->_setModels();exit;
+        $this->_setModels();
         $this->_setProductMetaTag();
         $this->_setCollectionsDescription();
 
@@ -43,13 +44,63 @@ class ImportWoosMoreDatasCommand extends Command
         $i=0;
         $models[$i] = "morbido-pizzo-ai-ferri";
         $i++;
-        $models[$i] = "slipstravaganza-di-steven-west";
+        $models[$i] = "melt-the-ice-hat";
         $i++;
         $models[$i] = "workshop-per-emporium";
+        $i++;
+        $models[$i] = "calzino-di-primo-mattino";
+        $i++;
+        $models[$i] = "slipstravaganza-di-steven-west";
+        $i++;
+        $models[$i] = "kit-warm-ultraleggeri";
+        $i++;
+        $models[$i] = "palu-di-dario-tubiana";
+        $i++;
+        $models[$i] = "guanti-ai-ferri-per-tutt";
         $i++;
         $models[$i] = "la-mia-prima-fascia-ai-ferri";
         $i++;
         $models[$i] = "morbide-ferri-due-modelli";
+        $i++;
+        $models[$i] = "maglione-sportivo-per-piccoli-e-grandicelli";
+        $i++;
+        $models[$i] = "quattro-cappelli-facili-lavorati-ai-ferri-circolari";
+        $i++;
+        $models[$i] = "berretto-fantasia";
+        $i++;
+        $models[$i] = "slipstravaganza";
+        $i++;
+        $models[$i] = "understatement-modello-maglia-ferri-circolari";
+        $i++;
+        $models[$i] = "tanti-punti-diversi-vuoi-imparare";
+        $i++;
+        $models[$i] = "scialli-alluncinetto";
+        $i++;
+        $models[$i] = "i-miei-progetti-pelosi";
+        $i++;
+        $models[$i] = "rigatura-perfetta-sabela-isabell-kraemer";
+        $i++;
+        $models[$i] = "morbida-canotta-argil";
+        $i++;
+        $models[$i] = "borsa-a-reta-alluncinetto";
+        $i++;
+        $models[$i] = "bandierine-alluncinetto-party-perfetto";
+        $i++;
+        $models[$i] = "cosa-mi-serve-per-cominciare-lindispensabile-ai-ferri";
+        $i++;
+        $models[$i] = "scialli-a-tutto-colore";
+        $i++;
+        $models[$i] = "il-mio-primo-cardigan-per-bebe";
+        $i++;
+        $models[$i] = "prova-il-colorwork";
+        $i++;
+        $models[$i] = "la-tua-perfetta-tavolozza";
+        $i++;
+        $models[$i] = "cappelli-baby-principianti";
+        $i++;
+        $models[$i] = "pattern-canotta-estiva";
+        $i++;
+        $models[$i] = "19735-2";
 
         try {
             foreach($models as $model) {
@@ -63,14 +114,17 @@ class ImportWoosMoreDatasCommand extends Command
                     continue;
                 }
 
+                list($content, $products_relations_ids) = $this->_getProductsRelations($result->post_content);
+                
                 $page = Page::create([
                     'title' => [
                         'it' => $result->post_title,
                     ],
                     'slug' => $model,
                     'content' =>  [
-                        'it' => $result->post_content,
+                        'it' => $content,
                     ],
+                    'json_content' => $products_relations_ids,
                     'type' => 'model',
                     'is_published' => true,
                     'meta_title' => $result->post_title,
@@ -93,7 +147,7 @@ class ImportWoosMoreDatasCommand extends Command
             $results = DB::connection('external_db')
                 ->select('SELECT 
                             post_id, meta_value, post_name 
-                        FROM wp_raggomitolando.to_postmeta, to_posts 
+                        FROM to_postmeta, to_posts 
                         WHERE 
                             to_postmeta.post_id = to_posts.id
                             and meta_key = :meta_key
@@ -125,9 +179,6 @@ class ImportWoosMoreDatasCommand extends Command
 
                 $product->attribute_data = $attributeData;
                 $product->save();
-
-                
-
             }
             return self::SUCCESS;
         } catch (Throwable $e) {
@@ -176,5 +227,55 @@ class ImportWoosMoreDatasCommand extends Command
             $this->error('Errore durante la query: ' . $e->getMessage());
             return self::FAILURE;
         }
+    }
+
+    private function _getProductsRelations(string $post_content): array {
+        
+        // estraggo l'eventuale [products ids ="10006,17767,5100,4870 columns=3"]
+        $ids = [];
+        if (!preg_match('/\[products\b[^\]]*\bids\s*=\s*["\']([^"\']+)["\'][^\]]*\]/i', $post_content, $matches)) {
+            return [$post_content, $ids];
+        }
+    
+        preg_match('/[\d,\s]+/', $matches[1], $numMatches);
+        $rawIds = $numMatches[0] ?? '';
+    
+        $ids = Str::of($rawIds)
+            ->explode(',')
+            ->map(fn (string $id): int => (int) trim($id))
+            ->filter(fn (int $id): bool => $id > 0)
+            ->values()
+            ->all();
+    
+        // dagli id di wp ricerco di id prodotti di lunar
+        if(!empty($ids)) {
+            try {
+                $results = DB::connection('external_db')
+                                ->table('to_posts')
+                                ->whereIntegerInRaw('id', $ids)
+                                ->pluck('post_name');
+    
+                $this->info('Record trovati su wp: ' . count($results));
+                $ids = [];
+                foreach ($results as $post_name) {
+                    $url = Url::where('slug', $post_name)
+                        ->where('element_type', (new Product)->getMorphClass())
+                        ->with('element')
+                        ->first();
+
+                    if(empty($url)) continue;
+            
+                    $product = $url->element;
+    
+                    $ids[] = $product->id;               
+                }
+            } catch (Throwable $e) {
+                $this->error('Errore durante la query: ' . $e->getMessage());
+            }                
+        } // if(!empty($ids))
+
+        $post_content = str_replace($matches[0], '', $post_content);
+
+        return [$post_content, $ids];
     }
 }

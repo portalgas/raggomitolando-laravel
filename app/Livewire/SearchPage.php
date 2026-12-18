@@ -8,6 +8,8 @@ use Livewire\Component;
 use Livewire\WithPagination;
 use Lunar\Models\Product;
 
+use Lunar\Search\Facades\Search;
+
 class SearchPage extends Component
 {
     use WithPagination;
@@ -28,8 +30,23 @@ class SearchPage extends Component
      * Return the search results.
      */
     public function getResultsProperty(): LengthAwarePaginator
-    {   
-        return Product::search($this->term)->paginate(50);
+    {  
+        $term = trim((string) ($this->term ?? ''));
+        $likeTerm = '%' . addcslashes($term, '%_\\') . '%';
+        
+        $products = Product::query()
+            ->when($term !== '', function ($q) use ($likeTerm) {
+                $q->where(function ($sub) use ($likeTerm) {
+                    $sub->where('attribute_data', 'like', $likeTerm)
+                        ->orWhereHas('variants', function ($vq) use ($likeTerm) {
+                            $vq->where('sku', 'like', $likeTerm);
+                        });
+                });
+            })
+            ->paginate(24);
+        return $products;           
+       
+        //  return Product::search($this->term)->paginate(50);
     }
 
     public function render(): View

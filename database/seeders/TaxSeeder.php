@@ -19,29 +19,29 @@ class TaxSeeder extends Seeder
     {
         $taxClass = TaxClass::first();
 
-        $ukCountry = Country::firstWhere('iso3', 'GBR');
+        $itCountry = Country::firstWhere('iso3', 'ITA');
 
-        $ukTaxZone = TaxZone::factory()->create([
-            'name' => 'UK',
+        $itTaxZone = TaxZone::factory()->create([
+            'name' => 'IT',
             'active' => true,
             'default' => true,
             'zone_type' => 'country',
         ]);
 
         TaxZoneCountry::factory()->create([
-            'country_id' => $ukCountry->id,
-            'tax_zone_id' => $ukTaxZone->id,
+            'country_id' => $itCountry->id,
+            'tax_zone_id' => $itTaxZone->id,
         ]);
 
-        $ukRate = TaxRate::factory()->create([
-            'name' => 'VAT',
-            'tax_zone_id' => $ukTaxZone->id,
+        $itRate = TaxRate::factory()->create([
+            'name' => 'IVA',
+            'tax_zone_id' => $itTaxZone->id,
             'priority' => 1,
         ]);
 
-        $ukRate->taxRateAmounts()->createMany([
+        $itRate->taxRateAmounts()->createMany([
             [
-                'percentage' => 20,
+                'percentage' => 22,
                 'tax_class_id' => $taxClass->id,
             ],
         ]);

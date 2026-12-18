@@ -2,7 +2,7 @@
     <h1 class="mb-6 text-2xl font-semibold text-gray-800">Modelli</h1>
 
     @if ($pages->isEmpty())
-        <p class="text-sm text-gray-500">Nessuna pagina modello trovata.</p>
+        <p class="text-sm text-gray-500">Nessuna modello trovato!</p>
     @else
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($pages as $page)

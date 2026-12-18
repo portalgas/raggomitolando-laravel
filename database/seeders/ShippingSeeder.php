@@ -31,24 +31,24 @@ class ShippingSeeder extends Seeder
             ]
         ]);
 
-        $ukShippingZone = ShippingZone::create([
-            'name' => 'UK',
+        $itShippingZone = ShippingZone::create([
+            'name' => 'IT',
             'type' => 'countries',
         ]);
 
-        $ukShippingRate = ShippingRate::create([
-            'shipping_zone_id' => $ukShippingZone->id,
+        $itShippingRate = ShippingRate::create([
+            'shipping_zone_id' => $itShippingZone->id,
             'shipping_method_id' => $standardShipping->id,
             'enabled' => true,
         ]);
 
-        $ukShippingZone->countries()->sync(
-            Country::where('iso3', '=', 'GBR')->first()->id,
+        $itShippingZone->countries()->sync(
+            Country::where('iso3', '=', 'ITA')->first()->id,
         );
 
         Price::create([
             'priceable_type' => (new ShippingRate)->getMorphClass(),
-            'priceable_id' => $ukShippingRate->id,
+            'priceable_id' => $itShippingRate->id,
             'price' => 1000,
             'min_quantity' => 1,
             'currency_id' => $currency->id,
@@ -57,7 +57,7 @@ class ShippingSeeder extends Seeder
         // Free shipping on £100 or over orders
         Price::create([
             'priceable_type' => (new ShippingRate)->getMorphClass(),
-            'priceable_id' => $ukShippingRate->id,
+            'priceable_id' => $itShippingRate->id,
             'price' => 0,
             'min_quantity' => 10000,
             'currency_id' => $currency->id,

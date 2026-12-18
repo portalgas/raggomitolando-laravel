@@ -8,6 +8,7 @@ use Livewire\Component;
 use Lunar\Facades\CartSession;
 use Lunar\Models\Cart;
 use Lunar\Models\Order;
+use App\Events\OrderCompleted;
 use Illuminate\Support\Facades\Auth;
 
 class CheckoutSuccessPage extends Component
@@ -32,6 +33,14 @@ class CheckoutSuccessPage extends Component
             $this->redirect('/');
             return;
         }
+        
+        if ($order->placed_at === null) {
+            $order->update([
+                'placed_at' => now(),
+                // 'status' => 'payment-received', // se usi uno stato dedicato
+            ]);
+            OrderCompleted::dispatch($order);
+        }        
         
         CartSession::forget();
     }
